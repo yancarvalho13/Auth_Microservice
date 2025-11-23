@@ -28,5 +28,15 @@ public class AuthController {
          }
     };
 
+    @PostMapping("/test-professor-role")
+    public ResponseEntity<String> testProfessorRole(){
+        return ResponseEntity.ok("Hello");
+    }
+
+    @PostMapping("/test-admin-role")
+    public ResponseEntity<String> testAdminRole(){
+        return ResponseEntity.ok("Hello");
+    }
+
 
 }

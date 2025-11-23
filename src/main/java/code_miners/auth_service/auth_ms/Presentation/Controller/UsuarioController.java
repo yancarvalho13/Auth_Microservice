@@ -18,7 +18,7 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    @PostMapping
+    @PostMapping("/register-user")
     public ResponseEntity<UsuarioResponse> register(@RequestBody UsuarioRequest request)
     {
         try
@@ -28,5 +28,10 @@ public class UsuarioController {
         } catch (Exception e) {
             return ResponseEntity.badRequest().build();
         }
+    }
+
+    @PostMapping("/add-user-role")
+    public ResponseEntity<String> hello(){
+        return ResponseEntity.ok("Hello");
     }
 }
