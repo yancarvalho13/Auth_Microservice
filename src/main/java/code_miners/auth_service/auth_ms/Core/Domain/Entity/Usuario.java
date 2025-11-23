@@ -23,16 +23,31 @@ public class Usuario extends BaseEntity{
             inverseJoinColumns = @JoinColumn(name = "tipoUsuario_id")
     )
     private Set<TipoUsuario> tipos = new HashSet<TipoUsuario>();
+    private String salt;
 
     public Usuario(){
     }
 
-    public Usuario(String nome, String email, String senha, Boolean status) {
+    public Usuario(String nome, String email, String senha, Boolean status ) {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
         this.status = status;
     }
 
+    public void setSalt(String salt){
+        this.salt = salt;
+    }
 
+    public Usuario update(Usuario usuario){
+        this.nome = usuario.getNome();
+        this.email = usuario.getEmail();
+        this.senha = usuario.getSenha();
+        this.status = usuario.getStatus();
+        return this;
+    }
+
+    public void setPassword(String senha){
+        this.senha = senha;
+    }
 }

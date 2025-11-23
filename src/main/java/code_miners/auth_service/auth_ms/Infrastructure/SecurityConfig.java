@@ -38,6 +38,8 @@ public class SecurityConfig {
                .build();
     }
 
+
+
     @Bean
     public JwtEncoder jwtEncoder(){
         JWK jwk = new RSAKey.Builder(this.publicKey).privateKey(this.privateKey).build();

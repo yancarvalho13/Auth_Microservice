@@ -7,15 +7,13 @@ spring:
     private:
       key: classpath:app.key
   datasource:
-    url: jdbc:h2:mem:authDb
-    username: sa
+    url: jdbc:postgresql://localhost:5432/authdb
+    username: authms
     password: 123456
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: update
-  h2:
-    console:
-      enabled: true
-      settings:
-        web-allow-others: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
