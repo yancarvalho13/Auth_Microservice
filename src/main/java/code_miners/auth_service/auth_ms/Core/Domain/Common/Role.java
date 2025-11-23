@@ -1,8 +1,8 @@
 package code_miners.auth_service.auth_ms.Core.Domain.Common;
 
 public enum Role {
-    ADMIN (1),
-    USER(2);
+    Admin (1),
+    Professor(2);
 
     private final int code;
 
