@@ -43,7 +43,7 @@ public class SecurityConfig {
                .authorizeHttpRequests(auth -> auth
                        .requestMatchers("/api/v1/register-user").permitAll()
                        .requestMatchers("/api/v1/login").permitAll()
-                       .requestMatchers("/api/v1/add-user-role").hasRole("ADMIN")
+                       .requestMatchers("/api/v1/add-user-role").permitAll()
                        .requestMatchers("/api/v1/test-admin-role").hasRole("ADMIN")
                        .requestMatchers("/api/v1/test-professor-role").hasRole("PROFESSOR")
                        .requestMatchers(
